@@ -1,0 +1,133 @@
+/* The presentation: the book, in two languages, with the first direction in it. Loaded after book.css */
+html[lang=de] .en,html:not([lang=de]) .de{display:none}
+html[lang=de] .tongue[data-lang=de],html:not([lang=de]) .tongue[data-lang=en]{display:none}
+.bar .right{display:flex;gap:clamp(18px,2.4vw,40px);align-items:center}
+.bar .tongue:hover{text-decoration:underline;text-underline-offset:.2em}
+.out{margin-inline:calc(var(--m)*-1)}
+.note{color:var(--soft);font-size:16px}
+.three p{text-wrap:pretty}
+.night .three b{color:#fff}
+
+/* the start: what this is, and the parts as bars, each one step longer */
+.start{align-items:stretch}
+.start>div:first-child{align-self:center}
+.parts{grid-column:7/-1;position:relative;display:block}
+.parts canvas{position:absolute;inset:0;width:100%;height:100%}
+.parts ol{list-style:none;position:relative;display:grid;grid-auto-rows:1fr}
+.parts a{display:flex;align-items:center;min-height:clamp(34px,min(3.05vw,5.7vh),58px);padding-inline:clamp(12px,1.1vw,20px);text-decoration:none;color:#000;font:400 clamp(20px,1.62vw,30px)/1 VAC;text-transform:uppercase}
+.parts a:focus-visible{outline-offset:-3px}
+#index ol{columns:1}
+#index a{display:block}
+
+/* the pictograms: the first set, in the light, on black */
+.signs{position:relative;background:#000;margin-top:clamp(30px,3vw,54px)}
+.signs canvas{display:block;width:100%;cursor:pointer;touch-action:pan-y}
+#lamps{cursor:zoom-in}
+.signs+.g{margin-top:clamp(30px,3vw,54px)}
+.signs ul{position:absolute;inset:0;overflow:hidden;list-style:none;opacity:0;pointer-events:none}
+
+.g.air{margin-top:clamp(40px,4.6vw,88px)}
+/* text beside pictures, in one row of equal height */
+.eq.low{margin-top:clamp(48px,5.6vw,104px)}
+section>.g:first-of-type+.g>.eq.low:first-child{margin-top:clamp(8px,1vw,18px)}
+.txt{--r:1.12;align-self:stretch;display:flex;flex-direction:column;gap:.85em;font-size:clamp(17px,1.28vw,21px);line-height:1.38;letter-spacing:-.012em;padding-right:clamp(0px,1.4vw,26px)}
+.txt h3{margin:0 0 .28em}
+.txt p{grid-column:auto;margin:0;max-width:26em}
+
+/* the principles of the gradient: the drawing, its number, the verdict */
+.rules{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.2vw,60px) var(--g);margin-top:clamp(6px,.8vw,14px)}
+.rule canvas{width:100%}
+.rule h4{display:grid;grid-template-columns:auto 1fr;gap:.62em;align-items:start;font-weight:500;font-size:clamp(19px,1.5vw,25px);line-height:1.18;letter-spacing:-.022em;margin:18px 0 8px}
+.rule p{color:var(--soft);font-size:16px;line-height:1.42;max-width:34em}
+.rule p b{color:var(--ink);font-weight:600}
+.n{font:600 15px/1 Sans,sans-serif;letter-spacing:0;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--ink);color:var(--paper);flex:none;font-style:normal;margin-top:.02em}
+.n.plus{background:#ff6633;color:#000;font-size:19px}
+.n.no{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);font-size:18px}
+.points{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--g)}
+.points li{display:grid;grid-template-columns:auto 1fr;gap:14px;border-top:1px solid var(--rule);padding:18px 1.4em 26px 0;font-size:clamp(17px,1.28vw,21px);line-height:1.36;letter-spacing:-.012em}
+
+/* thirty and seventy: the page is split the same way */
+.share{grid-column:1/-1;display:grid;grid-template-columns:30fr 70fr;gap:clamp(26px,3vw,56px)}
+.share>div{border-top:2px solid var(--ink);padding-top:14px;display:grid;grid-template-rows:auto auto 1fr;gap:clamp(16px,1.6vw,28px);align-content:start}
+.share .pct{font-size:clamp(24px,2vw,36px);font-weight:500;letter-spacing:-.024em;line-height:1}
+.share .pct b{font-size:clamp(76px,7.6vw,138px);font-weight:500;letter-spacing:-.05em;line-height:.86;margin-right:.1em}
+.pics3{display:flex;gap:var(--g);height:clamp(260px,29vw,540px);align-items:stretch}
+.pics3 figure{flex:none;height:100%}
+.pics3 canvas,.pics3 img{height:100%;width:auto}
+.share>div:first-child .pics3 img{height:calc(100% - 3.1em);width:auto;max-width:100%;object-fit:contain;object-position:0 0}
+.share>div:first-child figcaption{padding:10px 0 0}
+.has{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--g);align-content:start}
+.share>div:nth-child(2) .has{grid-template-columns:repeat(2,minmax(0,1fr))}
+.has li{border-top:1px solid var(--rule);padding:11px 0 14px;font-size:16px;line-height:1.4;color:var(--soft)}
+.has b{display:block;color:var(--ink);font-weight:600}
+.agree{grid-column:1/-1;font-size:clamp(18px,1.4vw,23px);line-height:1.36;letter-spacing:-.014em;font-weight:500;border-top:1px solid var(--rule);padding-top:18px}
+
+/* how the dial of the day is read */
+.reads{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:clamp(10px,1.2vw,22px)}
+.reads>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(12px,1.3vw,24px);align-items:center}
+.reads p{font-size:clamp(16px,1.16vw,19px);line-height:1.38;color:var(--soft)}
+.reads b{display:block;color:var(--ink);font-weight:600}
+
+/* the hour: the whole day is one handle */
+.hour{margin-inline:calc(var(--m)*-1)}
+/* the ring of tickets, and beside it one ticket from both sides: the same height */
+.eq.sheets>.two{--r:1.262;display:flex;flex-direction:column;gap:var(--g)}
+.eq.many{gap:clamp(10px,1vw,18px)}
+.eq.many figcaption{padding-top:10px;color:var(--ink);font-weight:500}
+
+/* one event: its poster, the programme, and the other sheets it makes */
+.pick .side2{grid-column:7/-1;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--g)}
+.pick .side2 ol{grid-column:auto}
+.pick .side2 li button{padding-block:6px}
+.beside canvas{height:auto}
+
+/* saving: choose by looking. The field of small ones, the large one, what it is */
+.save{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:clamp(20px,2vw,34px) var(--g);--tall:clamp(420px,min(44vw,74vh),860px)}
+.kinds{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px .82em;font-weight:500;font-size:clamp(19px,1.38vw,26px);line-height:1.2;letter-spacing:-.022em;color:#a29dba}
+.kinds button{padding:6px 0}
+.kinds button:hover,.kinds [aria-selected=true]{color:#fff}
+.kinds [aria-selected=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+.picks{--u:90px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;align-items:flex-start;height:var(--tall);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8e7ffd #17141f;padding:4px}
+.picks button{position:relative;width:calc(var(--w)*var(--u))}
+.picks canvas{width:100%;height:100%;outline:1px solid var(--rule);outline-offset:-1px}
+.picks button:hover canvas{outline:2px solid #fff;outline-offset:0}
+.picks [aria-pressed=true] canvas{outline:4px solid #ff6633;outline-offset:0}
+.save .see{aspect-ratio:auto;height:var(--tall);grid-template:minmax(0,1fr)/minmax(0,1fr);padding:clamp(16px,2vw,34px)}
+.save form{display:grid;gap:22px;align-content:start}
+.save label{font-weight:500;display:block}
+.save input[type=range]{display:block;width:100%;margin-top:6px;accent-color:#8e7ffd;height:32px}
+.save .row{display:flex;flex-wrap:wrap;gap:12px}
+.save output{color:var(--soft);min-height:1.5em;display:block}
+.save .name{font:400 clamp(26px,2.3vw,42px)/1.06 VAC;text-transform:uppercase;text-wrap:balance}
+.opts{display:flex;flex-wrap:wrap;gap:0 1.3em;font-weight:500}
+.opts.col{display:grid;justify-items:start}
+.opts button{padding:7px 0;color:#a29dba}
+.opts button:hover,.opts [aria-checked=true]{color:#fff}
+.opts [aria-checked=true]{text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:2px}
+
+/* the tall figure takes the height of the two rows beside it, never its own */
+.figs figure:first-child{display:flex;flex-direction:column}
+.figs figure:first-child canvas{flex:1 1 0;min-height:0;height:0}
+
+/* the fan of cards leaves room above for the card that is lifted, none below */
+figure:has(>#cards)>figcaption{margin-top:-2.6vw}
+.save .row{gap:8px}.save .row button{padding-inline:clamp(9px,.8vw,18px)}
+/* every column of the hall stays inside the picture */
+.hours>img{object-position:28% 50%}
+
+@media (max-width:1080px){.parts{grid-column:1/-1}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){
+  .pick .side2{grid-column:1/-1;margin-top:24px}.pick .side2 ol{margin-top:0}.pick .side2 li button{padding-block:9px}
+  .bar .right{gap:16px}
+  .figs figure:first-child canvas{flex:none;height:auto}
+  .eq.where{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:start}.eq.where>:nth-child(2){grid-area:1/2/span 2/auto}.eq.where>:nth-child(4){grid-column:1/-1}
+  .bags div{grid-column:2/-1;align-self:end;padding:0 10px 30px 6px}
+  .parts a{min-height:42px;font-size:21px}
+  .rules,.points,.share,.reads{grid-template-columns:minmax(0,1fr)}.points li{padding:14px 0 18px}
+  .share>div:nth-child(2) .has{grid-template-columns:minmax(0,1fr)}
+  .pics3{height:auto}.pics3 figure{flex:1 1 0;height:auto;min-width:0}.pics3 canvas,.pics3 img{width:100%;height:auto}.share>div:first-child .pics3 img{width:62%;height:auto}
+  .eq.sheets>*,.eq.whole>*{flex-basis:100%}
+  .eq>.txt{flex-basis:100%;padding:0}.eq.many>*{flex:1 1 calc(25% - 10px)}
+  .save{grid-template-columns:minmax(0,1fr)}.save .see{height:auto;aspect-ratio:1/1.1}.picks{height:auto;max-height:340px}
+  .c4.beside{display:block}.beside figcaption{padding:10px 0 0}
+}
