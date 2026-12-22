@@ -131,3 +131,6 @@ figure:has(>#cards)>figcaption{margin-top:-2.6vw}
   .save{grid-template-columns:minmax(0,1fr)}.save .see{height:auto;aspect-ratio:1/1.1}.picks{height:auto;max-height:340px}
   .c4.beside{display:block}.beside figcaption{padding:10px 0 0}
 }
+
+/* a picture with a screen in it: the drawing lies exactly on that screen */
+.wall1{position:relative}.wall1 img{display:block;width:100%;height:auto}.wall1 .onwall{position:absolute;left:17.6%;top:36.42%;width:64.82%;height:auto;aspect-ratio:1920/801}
