@@ -39,7 +39,7 @@ section.night{padding-bottom:clamp(30px,3.6vw,70px)}
 .full{display:block;width:100%}
 .lead{grid-column:1/span 10;font-size:clamp(25px,3.05vw,54px);line-height:1.13;letter-spacing:-.03em;font-weight:500;text-wrap:pretty}
 .lead+.side{grid-column:9/-1;align-self:end}
-p{text-wrap:pretty}
+p,li,dd,figcaption,.bags div{text-wrap:pretty}
 h3{font:400 clamp(30px,3.3vw,56px)/1 VAC,serif;letter-spacing:.002em;grid-column:1/-1;margin-top:clamp(56px,6.6vw,124px);text-transform:uppercase}
 h3+p,.part{grid-column:1/span 7;font-size:clamp(18px,1.32vw,22px);line-height:1.38;letter-spacing:-.012em;max-width:42em}
 h3+p{grid-column:1/-1;margin-top:calc(var(--g)*-.25);margin-bottom:clamp(8px,1vw,18px)}
@@ -146,7 +146,7 @@ section>.g:first-of-type+.g{margin-top:clamp(30px,3vw,54px)}
 #disc:active{cursor:grabbing}
 .bags{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-column:1/-1;position:relative;background:linear-gradient(#dcd8f4,#eceaf8 34%,#fff1ec 72%,#ffe0d4);padding:0 clamp(8px,1vw,20px) clamp(16px,2vw,36px)}
 .bags img{aspect-ratio:1100/1680}
-.bags button{display:block;cursor:zoom-in}
+.bags button{display:block;cursor:zoom-in;position:relative}.bags .strap{position:absolute;aspect-ratio:auto;max-width:none}
 .bags div{align-self:end;padding:0 10px 40px;font-size:16px;line-height:1.4}
 
 /* three projects: one place, three sides */
