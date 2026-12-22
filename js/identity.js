@@ -1848,8 +1848,8 @@ V.SAVE = () => { const N = V.names1(), E = V.EVENTS; return [
  [two('Screens', 'Bildschirme'), [...[9, 10, 8, 0].flatMap(i => [['so.sq', E[i].n + two(', square', ', quadratisch'), { e: i }], ['so.tall', E[i].n + ', 4:5', { e: i }], ['so.story', E[i].n + ', 9:16', { e: i }]]), ['photo1', 'Open Call'], ...Array.from({ length: 12 }, (_, i) => ['post.count', two(i === 11 ? 'One day' : 12 - i + ' days', i === 11 ? 'Ein Tag' : 'Noch ' + (12 - i) + ' Tage'), { i }]), ['post.end', 'KULTURSOMMER'], ['count', two('Months left', 'Monate')], ['so.sky', two('Sky of the hour', 'Himmel der Stunde'), { hour: 20.5 }], ['so.face', two('Profile', 'Profil')], ['so.face', two('Profile, festival', 'Profil, Festival'), { v: 1 }]]]]; };
 })();
 
-/* thirteen pins: a figure that is a pattern runs to the rim, a figure that stands alone stands inside it */
-(() => { const V = window.VAC, Z = { photography: 1.13, 'fine-arts': .8, 'art-installations': 1.13, 'culinary-arts': 1.06, 'creative-workshops': 1.13, sports: .78, 'health-wellness': 1.13, music: .78, dance: 1.08, theatre: 1.12, film: .77, literature: 1.13, fashion: 1.13 }, D = { sports: [6, 0], film: [16, 0], dance: [29, -16] };
+/* thirteen pins: a pattern runs to the rim, and so do the stroke and the bars. Balls, wheel, arcs and rays stand whole inside it, as large as the circle allows */
+(() => { const V = window.VAC, Z = { photography: 1.13, 'fine-arts': 1.1, 'art-installations': 1.13, 'culinary-arts': 1.095, 'creative-workshops': 1.13, sports: .983, 'health-wellness': 1.13, music: 1.13, dance: 1.29, theatre: 1.12, film: .841, literature: 1.13, fashion: 1.13 }, D = { sports: [-24, -29], film: [-56, 0], dance: [42, -12], 'culinary-arts': [-8, 3] };
 V.DISC.forEach(d => V.piece('pin1.' + d.id, { w: 600, h: 600, dur: 3600, still: V.pieces['f1.' + d.id].still || 0, draw(s, t, o) { s.ground('#000000'); const k = Z[d.id] || 1, m = (600 - 540 * k) / 2, [dx, dy] = D[d.id] || [0, 0]; s.group([k, 0, 0, k, m + dx, m + dy], () => { d.id === 'sports' ? V.fig.sports(s, 540, 540, t + 1.1) : V.f1[d.id](s, t, o); s.flush(); }); } })); })();
 
 ;
